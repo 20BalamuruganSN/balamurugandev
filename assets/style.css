@@ -1,0 +1,110 @@
+/* =========================================
+   Simple Portfolio - Custom Styles
+   Font: Poppins | Framework: Bootstrap 5
+   ========================================= */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  padding-top: 56px; /* space for fixed navbar */
+}
+
+/* ---------- Hero Section ---------- */
+.hero {
+  min-height: 90vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  position: relative;
+}
+
+.hero-icons {
+  font-size: 2rem;
+  opacity: 0.85;
+}
+
+.hero-icons i {
+  margin: 0 12px;
+  transition: transform 0.3s;
+}
+
+.hero-icons i:hover {
+  transform: scale(1.2);
+  color: #60a5fa;
+}
+
+/* ---------- Section Title ---------- */
+.section-title {
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #0d6efd;
+  margin: 8px auto 0;
+}
+
+/* ---------- Skills ---------- */
+.skill-box {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.skill-box:hover {
+  background: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+/* ---------- Project Cards ---------- */
+.project-card {
+  transition: 0.25s;
+  height: 100%;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.project-link {
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Experience ---------- */
+.experience-item {
+  border-left: 3px solid #0d6efd;
+  padding-left: 20px;
+}
+
+/* ---------- General Card Hover ---------- */
+.card {
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+  .hero-icons {
+    font-size: 1.5rem;
+  }
+  .hero-icons i {
+    margin: 0 8px;
+  }
+}
