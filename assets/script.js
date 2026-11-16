@@ -27,8 +27,8 @@ const websiteProjects = [
     tech: ["Web", "PHP", "MySQL"]
   },
   {
-    name: "Sri Ganes Foods",
-    url: "https://sriganesfoods.in",
+    name: "Sri Ganesh Foods",
+    url: "https://sriganeshfoods.in",
     description: "Food business website for Sri Ganes Foods.",
     tech: ["Web", "HTML", "Bootstrap"]
   },
