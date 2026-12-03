@@ -51,16 +51,16 @@ const websiteProjects = [
     tech: ["PHP", "MySQL", "Bootstrap"]
   },
   {
-    name: "Meddoz Web Order",
-    url: "#",
-    description: "Online order management system for Meddoz platform.",
-    tech: ["Web", "PHP", "MySQL"]
-  },
-  {
     name: "Valli Bricks",
     url: "https://vallibricks.com",
     description: "Business website for Valli Bricks company.",
-    tech: ["Web", "HTML", "Bootstrap"]
+    tech: ["Web", "React", "Tailwind CSS", "REST API"]
+  },
+  {
+    name: "Meddoz Web Order",
+    url: "https://weborder.meddoz.com/",
+    description: "Online order management system for Meddoz platform.",
+    tech: ["Web", "HTML", "Bootstrap", "MySQL", "PHP"]
   }
 ];
 
