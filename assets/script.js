@@ -70,19 +70,19 @@ const websiteProjects = [
 const androidProjects = [
   {
     name: "RightHMS",
-    url: "#",
+    url: "https://play.google.com/store/apps/details?id=com.askeytech.righthmsapp",
     description: "Hotel Management Android application for front desk and operations.",
     tech: ["React Native", "Expo", "React Query"]
   },
   {
     name: "ASkeyBiz",
-    url: "#",
+    url: "https://play.google.com/store/apps/details?id=com.askeytech.askeybiz",
     description: "Business management Android application for retail operations.",
     tech: ["React Native", "Expo", "REST API"]
   },
   {
     name: "RightKOT",
-    url: "#",
+    url: "https://play.google.com/store/apps/details?id=com.askeytech.rightkotapp",
     description: "Restaurant Kitchen Order Ticket Android app for real-time orders.",
     tech: ["React Native", "Expo", "AsyncStorage"]
   },
@@ -94,13 +94,13 @@ const androidProjects = [
   },
   {
     name: "SRI VARI Vehicle Loan",
-    url: "#",
+    url: "Local Use Only",
     description: "Vehicle Loan Management System Android application.",
     tech: ["React Native", "REST API"]
   },
   {
     name: "SPN Mobile App",
-    url: "#",
+    url: "Local Use Only",
     description: "SPN business mobile application for Android users.",
     tech: ["React Native", "Expo"]
   }
