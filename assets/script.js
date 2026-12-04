@@ -94,13 +94,13 @@ const androidProjects = [
   },
   {
     name: "SRI VARI Vehicle Loan",
-    url: "Local Use Only",
+    url: "#",
     description: "Vehicle Loan Management System Android application.",
     tech: ["React Native", "REST API"]
   },
   {
     name: "SPN Mobile App",
-    url: "Local Use Only",
+    url: "#",
     description: "SPN business mobile application for Android users.",
     tech: ["React Native", "Expo"]
   }
