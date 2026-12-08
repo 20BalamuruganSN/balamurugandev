@@ -144,7 +144,28 @@ async function loadProjects() {
     }
 }
 
+async function checkPortfolioMode() {
+    const { data, error } = await supabaseClient
+        .from("profile")
+        .select("processing_mode")
+        .limit(1)
+        .maybeSingle();
 
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    const processing = data?.processing_mode === true;
+
+    document.getElementById("processing-screen").style.display =
+        processing ? "flex" : "none";
+
+    document.getElementById("portfolio-content").style.display =
+        processing ? "none" : "block";
+}
+
+document.addEventListener("DOMContentLoaded", checkPortfolioMode);
 // ======================================
 // 4. LOAD PROFILE AND RESUME
 // ======================================

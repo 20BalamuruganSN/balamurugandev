@@ -100,7 +100,21 @@
             </button>
         </div>
     </nav>
+    <div class="card p-4 mb-4">
+        <h4>Portfolio Status</h4>
 
+        <p>Control your public portfolio visibility.</p>
+
+        <button onclick="setPortfolioMode(true)" class="btn btn-danger mb-2">
+            Enable Processing
+        </button>
+
+        <button onclick="setPortfolioMode(false)" class="btn btn-success">
+            Disable Processing
+        </button>
+
+        <p id="portfolio-status" class="mt-3"></p>
+    </div>
 
     <!-- ============================= -->
     <!-- LOGIN SECTION -->

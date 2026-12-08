@@ -21,7 +21,22 @@ function dashboard(show) {
     $("logout-btn").classList.toggle("hidden", !show);
 }
 
+async function setPortfolioMode(enabled) {
+    const { error } = await supabaseClient
+        .from("profile")
+        .update({ processing_mode: enabled })
+        .not("id", "is", null);
 
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    document.getElementById("portfolio-status").textContent =
+        enabled ? "Processing mode enabled" : "Portfolio is live";
+
+    alert("Portfolio status updated!");
+}
 // 2. AUTHENTICATION
 
 async function checkLogin() {
