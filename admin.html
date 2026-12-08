@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #172554;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+        }
+
+        .admin-container {
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .dashboard-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .section-title {
+            color: #172554;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 10px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .login-container {
+            max-width: 420px;
+            margin: 100px auto;
+        }
+
+        .project-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .project-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-image {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- NAVBAR -->
+    <!-- ============================= -->
+
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                Portfolio Admin
+            </a>
+
+            <button id="logout-btn" class="btn btn-outline-light btn-sm hidden" type="button">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- ============================= -->
+    <!-- LOGIN SECTION -->
+    <!-- ============================= -->
+
+    <section id="login-section" class="login-container">
+
+        <div class="card dashboard-card p-4">
+
+            <h3 class="text-center mb-4">
+                Admin Login
+            </h3>
+
+            <form id="login-form">
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter admin email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter password"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="login-btn">
+                    Login
+                </button>
+
+                <p id="login-message" class="text-danger text-center mt-3" role="alert"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- ADMIN DASHBOARD -->
+    <!-- ============================= -->
+
+    <main id="admin-dashboard" class="admin-container container hidden">
+
+        <h2 class="mb-4">Admin Dashboard</h2>
+
+
+        <!-- ============================= -->
+        <!-- PROFILE MANAGEMENT -->
+        <!-- ============================= -->
+
+        <section class="card dashboard-card p-4 mb-4">
+
+            <h4 class="section-title">Profile Management</h4>
+
+            <form id="profile-form">
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+
+                    <input type="text" id="full-name" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">About</label>
+
+                    <textarea id="about" class="form-control" rows="4"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Degree</label>
+
+                    <input type="text" id="degree" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">College</label>
+
+                    <input type="text" id="college" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Graduation Year</label>
+
+                    <input type="text" id="graduation-year" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Resume</label>
+
+                    <input type="file" id="resume-file" class="form-control" accept=".pdf">
+
+                    <small class="text-muted">
+                        PDF files only.
+                    </small>
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                    Save Profile
+                </button>
+
+                <p id="profile-message" class="mt-3"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- PROJECT MANAGEMENT -->
+        <!-- ============================= -->
+
+        <section class="card dashboard-card p-4 mb-4">
+
+            <h4 class="section-title">Project Management</h4>
+
+            <form id="project-form">
+
+                <input type="hidden" id="project-id">
+
+                <div class="mb-3">
+                    <label class="form-label">Project Title</label>
+
+                    <input type="text" id="project-title" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+
+                    <textarea id="project-description" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+
+                    <select id="project-category" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="Website">Website</option>
+                        <option value="Android">Android</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Technology Stack</label>
+
+                    <input type="text" id="project-tech" class="form-control" placeholder="HTML, CSS, JavaScript">
+
+                    <small class="text-muted">
+                        Separate technologies using commas.
+                    </small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">GitHub URL</label>
+
+                    <input type="url" id="github-url" class="form-control" placeholder="https://github.com/...">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Live Demo URL</label>
+
+                    <input type="url" id="live-url" class="form-control" placeholder="https://...">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Project Image</label>
+
+                    <input type="file" id="project-image" class="form-control" accept="image/*">
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="project-submit-btn">
+                    Add Project
+                </button>
+
+                <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">
+                    Cancel Edit
+                </button>
+
+                <p id="project-message" class="mt-3"></p>
+
+            </form>
+
+            <hr class="my-4">
+
+            <h5>Existing Projects</h5>
+
+            <div id="admin-project-list">
+                Loading projects...
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- CERTIFICATION MANAGEMENT -->
+        <!-- ============================= -->
+
+        <section class="card dashboard-card p-4 mb-4">
+
+            <h4 class="section-title">Certification Management</h4>
+
+            <form id="certification-form">
+
+                <input type="hidden" id="certification-id">
+
+                <div class="mb-3">
+                    <label class="form-label">Certificate Title</label>
+
+                    <input type="text" id="cert-title" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Organization</label>
+
+                    <input type="text" id="cert-organization" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Issue Date</label>
+
+                    <input type="date" id="cert-date" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Certificate URL</label>
+
+                    <input type="url" id="cert-url" class="form-control" placeholder="https://...">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Certification
+                </button>
+
+                <p id="certification-message" class="mt-3"></p>
+
+            </form>
+
+            <hr class="my-4">
+
+            <h5>Existing Certifications</h5>
+
+            <div id="admin-certification-list">
+                Loading certifications...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ============================= -->
+    <!-- SCRIPTS -->
+    <!-- ============================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./assets/admin.js"></script>
+
+</body>
+
+</html>

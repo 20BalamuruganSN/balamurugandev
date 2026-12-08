@@ -1,179 +1,291 @@
-/**
- * Portfolio Script
- * - Projects are stored in arrays (easy to add more later)
- * - Automatically shows Website + Android projects
- */
+const supabaseClient = window.supabase.createClient(
+    "https://yvutuzlnkgmpgxcmpckm.supabase.co",
+    "sb_publishable_2d3WotVwjfPCyz2dCBB1cQ_zMiesL0c"
+);
 
-// ============================================
-// 1. WEBSITE PROJECTS (add new ones here)
-// ============================================
-const websiteProjects = [
-  {
-    name: "RightHMS",
-    url: "https://righthms.com",
-    description: "Hotel Management System website for bookings and operations.",
-    tech: ["Web", "PHP", "MySQL"]
-  },
-  {
-    name: "RightBill",
-    url: "https://rightbill.in",
-    description: "Billing and invoice management web application.",
-    tech: ["Web", "PHP", "Bootstrap"]
-  },
-  {
-    name: "Meddoz",
-    url: "https://meddoz.com",
-    description: "Healthcare related website and order management platform.",
-    tech: ["Web", "PHP", "MySQL"]
-  },
-  {
-    name: "Sri Ganesh Foods",
-    url: "https://sriganeshfoods.in",
-    description: "Food business website for Sri Ganes Foods.",
-    tech: ["Web", "HTML", "Bootstrap"]
-  },
-  {
-    name: "Smart Steno",
-    url: "https://smartsteno.azurewebsites.net/",
-    description: "Smart stenography / typing related web application.",
-    tech: ["Web", "ASP.NET", "Azure"]
-  },
-  {
-    name: "Smart Service",
-    url: "#",
-    description: "Spa and Salon management web application with booking features.",
-    tech: ["React.js", "MUI", "REST API"]
-  },
-  {
-    name: "ASkeyTech CRM",
-    url: "https://crm.askeytech.com",
-    description: "CRM system for managing leads, customers and sales pipelines.",
-    tech: ["PHP", "MySQL", "Bootstrap"]
-  },
-  {
-    name: "Valli Bricks",
-    url: "https://vallibricks.com",
-    description: "Business website for Valli Bricks company.",
-    tech: ["Web", "React", "Tailwind CSS", "REST API"]
-  },
-  {
-    name: "Meddoz Web Order",
-    url: "https://weborder.meddoz.com/",
-    description: "Online order management system for Meddoz platform.",
-    tech: ["Web", "HTML", "Bootstrap", "MySQL", "PHP"]
-  }
-];
+// ======================================
+// 2. HELPER FUNCTIONS
+// ======================================
 
-// ============================================
-// 2. ANDROID APP PROJECTS (add new ones here)
-// ============================================
-const androidProjects = [
-  {
-    name: "RightHMS",
-    url: "https://play.google.com/store/apps/details?id=com.askeytech.righthmsapp",
-    description: "Hotel Management Android application for front desk and operations.",
-    tech: ["React Native", "Expo", "React Query"]
-  },
-  {
-    name: "ASkeyBiz",
-    url: "https://play.google.com/store/apps/details?id=com.askeytech.askeybiz",
-    description: "Business management Android application for retail operations.",
-    tech: ["React Native", "Expo", "REST API"]
-  },
-  {
-    name: "RightKOT",
-    url: "https://play.google.com/store/apps/details?id=com.askeytech.rightkotapp",
-    description: "Restaurant Kitchen Order Ticket Android app for real-time orders.",
-    tech: ["React Native", "Expo", "AsyncStorage"]
-  },
-  {
-    name: "Infuex",
-    url: "#",
-    description: "Cryptocurrency mobile application with live market data and WebSocket.",
-    tech: ["React Native", "WebSocket", "OAuth"]
-  },
-  {
-    name: "SRI VARI Vehicle Loan",
-    url: "#",
-    description: "Vehicle Loan Management System Android application.",
-    tech: ["React Native", "REST API"]
-  },
-  {
-    name: "SPN Mobile App",
-    url: "#",
-    description: "SPN business mobile application for Android users.",
-    tech: ["React Native", "Expo"]
-  }
-];
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
 
-// ============================================
-// 3. FUNCTION TO CREATE PROJECT CARD HTML
-// ============================================
-function createProjectCard(project, isWebsite = true) {
-  const icon = isWebsite ? "bi-globe" : "bi-phone";
-  const linkHtml = project.url && project.url !== "#"
-    ? `<a href="${project.url}" target="_blank" class="project-link text-primary">
-         <i class="bi bi-box-arrow-up-right me-1"></i>Visit Website
-       </a>`
-    : `<span class="text-muted small">Mobile App</span>`;
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
 
-  const techBadges = project.tech
-    .map(t => `<span class="badge bg-secondary me-1 mb-1">${t}</span>`)
-    .join("");
-
-  return `
-    <div class="col-md-6 col-lg-4">
-      <div class="card project-card border-0 shadow-sm h-100">
-        <div class="card-body">
-          <div class="d-flex align-items-center mb-2">
-            <i class="bi ${icon} text-primary fs-4 me-2"></i>
-            <h5 class="card-title mb-0">${project.name}</h5>
-          </div>
-          <p class="card-text text-muted small">${project.description}</p>
-          <div class="mb-2">${techBadges}</div>
-          ${linkHtml}
-        </div>
-      </div>
-    </div>
-  `;
+    return element;
 }
 
-// ============================================
-// 4. RENDER ALL PROJECTS ON PAGE LOAD
-// ============================================
-function renderProjects() {
-  const webContainer = document.getElementById("web-projects");
-  const androidContainer = document.getElementById("android-projects");
+function createLink(url, text, className = "btn btn-outline-primary btn-sm") {
+    if (!url) return null;
 
-  // Website projects
-  if (webContainer) {
-    webContainer.innerHTML = websiteProjects
-      .map(project => createProjectCard(project, true))
-      .join("");
-  }
+    try {
+        const parsed = new URL(url);
 
-  // Android projects
-  if (androidContainer) {
-    androidContainer.innerHTML = androidProjects
-      .map(project => createProjectCard(project, false))
-      .join("");
-  }
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+            return null;
+        }
+
+        const link = createElement("a", className, text);
+        link.href = parsed.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        return link;
+    } catch {
+        return null;
+    }
 }
 
-// ============================================
-// 5. CLOSE MOBILE MENU WHEN CLICKING LINK
-// ============================================
-document.addEventListener("DOMContentLoaded", function () {
-  // Show projects
-  renderProjects();
 
-  // Close navbar on link click (mobile)
-  document.querySelectorAll(".nav-link").forEach(link => {
-    link.addEventListener("click", () => {
-      const navbar = document.querySelector(".navbar-collapse");
-      if (navbar && navbar.classList.contains("show")) {
-        new bootstrap.Collapse(navbar).hide();
-      }
-    });
-  });
-});
+// ======================================
+// 3. LOAD WEBSITE AND ANDROID PROJECTS
+// ======================================
+
+async function loadProjects() {
+
+    const webContainer = document.getElementById("web-projects");
+    const androidContainer = document.getElementById("android-projects");
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("projects")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        webContainer.replaceChildren();
+        androidContainer.replaceChildren();
+
+        if (!data || data.length === 0) {
+            webContainer.textContent = "No website projects added yet.";
+            androidContainer.textContent = "No Android projects added yet.";
+            return;
+        }
+
+        data.forEach(project => {
+
+            const column = createElement("div", "col-md-6 col-lg-4");
+            const card = createElement("div", "card h-100 shadow-sm border-0");
+
+            if (project.image_url) {
+                try {
+                    const imageUrl = new URL(project.image_url);
+
+                    if (["https:", "http:"].includes(imageUrl.protocol)) {
+                        const image = createElement(
+                            "img",
+                            "card-img-top"
+                        );
+
+                        image.src = imageUrl.href;
+                        image.alt = project.title;
+                        image.loading = "lazy";
+                        image.style.height = "200px";
+                        image.style.objectFit = "cover";
+
+                        card.appendChild(image);
+                    }
+                } catch { }
+            }
+
+            const body = createElement("div", "card-body d-flex flex-column");
+
+            body.appendChild(
+                createElement("h5", "card-title", project.title)
+            );
+
+            body.appendChild(
+                createElement(
+                    "p",
+                    "card-text text-muted",
+                    project.description || ""
+                )
+            );
+
+            const techContainer = createElement(
+                "div",
+                "d-flex flex-wrap gap-2 mb-3"
+            );
+
+            (project.tech_stack || []).forEach(tech => {
+                techContainer.appendChild(
+                    createElement("span", "badge bg-primary", tech)
+                );
+            });
+
+            body.appendChild(techContainer);
+
+            const buttons = createElement("div", "d-flex flex-wrap gap-2 mt-auto");
+
+            const github = createLink(project.github_url, "GitHub");
+            const live = createLink(project.live_url, "Live Demo", "btn btn-primary btn-sm");
+
+            if (github) buttons.appendChild(github);
+            if (live) buttons.appendChild(live);
+
+            body.appendChild(buttons);
+            card.appendChild(body);
+            column.appendChild(card);
+
+            if (project.category === "Website") {
+                webContainer.appendChild(column);
+            } else if (project.category === "Android") {
+                androidContainer.appendChild(column);
+            }
+
+        });
+
+    } catch (error) {
+        console.error("Projects loading error:", error);
+        webContainer.textContent = "Unable to load website projects.";
+        androidContainer.textContent = "Unable to load Android projects.";
+    }
+}
+
+
+// ======================================
+// 4. LOAD PROFILE AND RESUME
+// ======================================
+
+async function loadProfile() {
+    console.log("PORTFOLIO SCRIPT LOADED");
+    alert("Portfolio JavaScript is running!");
+    const about = document.getElementById("about-text");
+    const name = document.getElementById("profile-name");
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("profile")
+            .select("*")
+            .limit(1)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            about.textContent = "No profile added yet.";
+            return;
+        }
+
+        name.textContent = data.full_name || "Your Name";
+        about.textContent = data.about || "About information not added.";
+
+        const resume = document.getElementById("resume-link");
+
+        if (resume && data.resume_url) {
+            resume.href = data.resume_url;
+            resume.style.display = "inline-block";
+        }
+
+        const education = document.getElementById("education-details");
+
+        if (education) {
+            education.replaceChildren();
+
+            const card = createElement("div", "col-lg-8");
+            card.appendChild(createElement("h4", "text-primary", data.degree || "Degree not added"));
+            card.appendChild(createElement("p", "", data.college || ""));
+
+            if (data.graduation_year) {
+                card.appendChild(createElement("p", "text-muted", "Graduation Year: " + data.graduation_year));
+            }
+
+            education.appendChild(card);
+        }
+
+    } catch (error) {
+        console.error("Profile loading error:", error);
+        about.textContent = "Unable to load profile: " + error.message;
+    }
+}
+
+
+// ======================================
+// 5. LOAD CERTIFICATIONS
+// ======================================
+
+async function loadCertifications() {
+
+    const container = document.getElementById("certifications-list");
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("certifications")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        container.replaceChildren();
+
+        if (!data || data.length === 0) {
+            container.textContent = "No certifications added yet.";
+            return;
+        }
+
+        data.forEach(cert => {
+
+            const column = createElement("div", "col-md-6 col-lg-4");
+            const card = createElement("div", "card h-100 shadow-sm border-0 p-3");
+
+            card.appendChild(
+                createElement("h5", "card-title", cert.title)
+            );
+
+            card.appendChild(
+                createElement(
+                    "p",
+                    "text-muted",
+                    cert.organization || ""
+                )
+            );
+
+            card.appendChild(
+                createElement(
+                    "p",
+                    "small text-muted",
+                    cert.issue_date || ""
+                )
+            );
+
+            const link = createLink(
+                cert.certificate_url,
+                "View Certificate"
+            );
+
+            if (link) {
+                card.appendChild(link);
+            }
+
+            column.appendChild(card);
+            container.appendChild(column);
+
+        });
+
+    } catch (error) {
+        console.error("Certifications loading error:", error);
+        container.textContent = "Unable to load certifications.";
+    }
+}
+
+
+// ======================================
+// 6. START PORTFOLIO
+// ======================================
+
+async function initPortfolio() {
+
+    console.log("Connecting to Supabase...");
+
+    await Promise.all([
+        loadProjects(),
+        loadProfile(),
+        loadCertifications()
+    ]);
+
+    console.log("Portfolio data loading completed!");
+}
+
+document.addEventListener("DOMContentLoaded", initPortfolio);
