@@ -171,8 +171,8 @@ document.addEventListener("DOMContentLoaded", checkPortfolioMode);
 // ======================================
 
 async function loadProfile() {
-    console.log("PORTFOLIO SCRIPT LOADED");
-    alert("Portfolio JavaScript is running!");
+    // console.log("PORTFOLIO SCRIPT LOADED");
+    // alert("Portfolio JavaScript is running!");
     const about = document.getElementById("about-text");
     const name = document.getElementById("profile-name");
 
